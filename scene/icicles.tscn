@@ -1,0 +1,65 @@
+[gd_scene format=4 uid="uid://chpkpmrbujbj3"]
+
+[ext_resource type="Script" uid="uid://w57xqvfbv3vj" path="res://scene/icicles.gd" id="1_w3p3o"]
+[ext_resource type="Texture2D" uid="uid://dl8nfcfktfjaq" path="res://assets/chimny-flip.png" id="2_n5kft"]
+[ext_resource type="Texture2D" uid="uid://cq1cnqwv55dvg" path="res://assets/chimny-Sheet.png" id="3_a6t2r"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eqfd1"]
+texture = ExtResource("2_n5kft")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_is1ns"]
+texture = ExtResource("3_a6t2r")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_l74px"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_eqfd1")
+sources/1 = SubResource("TileSetAtlasSource_is1ns")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l74px"]
+size = Vector2(128, 383)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4xl1"]
+size = Vector2(48, 133)
+
+[node name="icicles" type="Node2D" unique_id=1326586417]
+script = ExtResource("1_w3p3o")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=133819136]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="StaticBody2D" unique_id=1148665883]
+tile_map_data = PackedByteArray("AAAAAAEAAQAAAAAAAAABAAEAAQABAAAAAAABAAIAAAADAAAAAAAAAAIAAAACAAAAAAAAAAMAAAACAAAAAAAAAAQAAAACAAAAAAAAAAUAAAACAAAAAAAAAAYAAAACAAAAAAAAAP3/AAAAAAAAAAAAAPz/AAACAAAAAAAAAPv/AAACAAAAAAAAAPr/AAACAAAAAAAAAPn/AAACAAAAAAABAAMAAAADAAAAAAABAAQAAAADAAAAAAABAAUAAAADAAAAAAABAAYAAAADAAAAAAABAP3/AAABAAAAAAABAPz/AAADAAAAAAABAPv/AAADAAAAAAABAPr/AAADAAAAAAABAPn/AAADAAAAAAA=")
+tile_set = SubResource("TileSet_l74px")
+
+[node name="bottom" type="Area2D" parent="StaticBody2D/TileMapLayer" unique_id=701725826]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/TileMapLayer/bottom" unique_id=1075400241]
+position = Vector2(64, 255.5)
+shape = SubResource("RectangleShape2D_l74px")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=245169311]
+position = Vector2(64, -320)
+shape = SubResource("RectangleShape2D_l74px")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=388755079]
+position = Vector2(64, 255.5)
+shape = SubResource("RectangleShape2D_l74px")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=1250906278]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=1244997442]
+position = Vector2(61, 1.5)
+shape = SubResource("RectangleShape2D_s4xl1")
+
+[connection signal="body_entered" from="StaticBody2D/TileMapLayer/bottom" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]

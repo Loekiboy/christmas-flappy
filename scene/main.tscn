@@ -1,0 +1,116 @@
+[gd_scene format=4 uid="uid://crnkool5uaomb"]
+
+[ext_resource type="Script" uid="uid://dvgfd4acbw3n8" path="res://scene/main.gd" id="1_brvut"]
+[ext_resource type="Texture2D" uid="uid://cq6j6m301cuoy" path="res://assets/roof.png" id="2_wp4xf"]
+[ext_resource type="Texture2D" uid="uid://1p1qvjrccnm3" path="res://assets/background-Sheet.png" id="3_brvut"]
+[ext_resource type="PackedScene" uid="uid://dbj7padmb3r1k" path="res://scene/player.tscn" id="4_p1hux"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_brvut"]
+texture = ExtResource("2_wp4xf")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ha60"]
+texture = ExtResource("3_brvut")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+0:0/0/terrains_peering_bit/right_side = 0
+0:0/0/terrains_peering_bit/bottom_right_corner = 0
+0:0/0/terrains_peering_bit/bottom_side = 0
+0:0/0/terrains_peering_bit/bottom_left_corner = 0
+0:0/0/terrains_peering_bit/left_side = 0
+0:0/0/terrains_peering_bit/top_left_corner = 0
+0:0/0/terrains_peering_bit/top_side = 0
+0:0/0/terrains_peering_bit/top_right_corner = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/bottom_left_corner = 0
+1:0/0/terrains_peering_bit/left_side = 0
+1:0/0/terrains_peering_bit/top_left_corner = 0
+1:0/0/terrains_peering_bit/top_side = 0
+1:0/0/terrains_peering_bit/top_right_corner = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/probability = 3.0
+2:0/0/terrains_peering_bit/right_side = 0
+2:0/0/terrains_peering_bit/bottom_right_corner = 0
+2:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0/terrains_peering_bit/bottom_left_corner = 0
+2:0/0/terrains_peering_bit/left_side = 0
+2:0/0/terrains_peering_bit/top_left_corner = 0
+2:0/0/terrains_peering_bit/top_side = 0
+2:0/0/terrains_peering_bit/top_right_corner = 0
+
+[sub_resource type="TileSet" id="TileSet_s4xl1"]
+tile_size = Vector2i(64, 64)
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_brvut")
+sources/1 = SubResource("TileSetAtlasSource_0ha60")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l74px"]
+size = Vector2(3000, 64)
+
+[node name="main" type="Node2D" unique_id=524947176]
+script = ExtResource("1_brvut")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=401112489]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="Parallax2D2" unique_id=1133341436]
+tile_map_data = PackedByteArray("AAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAABAAMAAQACAAAAAAABAAIAAQACAAAAAAABAAEAAQACAAAAAAAAAAMAAQACAAAAAAAAAAIAAQAAAAAAAAAAAAEAAQABAAAAAAARAAgAAQACAAAAAAARAAcAAQACAAAAAAARAAYAAQACAAAAAAAQAAgAAQACAAAAAAAQAAcAAQACAAAAAAAQAAYAAQACAAAAAAAQAAUAAQACAAAAAAAPAAgAAQACAAAAAAAPAAcAAQACAAAAAAAPAAYAAQACAAAAAAAPAAUAAQAAAAAAAAAOAAgAAQACAAAAAAAOAAcAAQABAAAAAAAOAAYAAQACAAAAAAAOAAUAAQACAAAAAAANAAgAAQACAAAAAAANAAcAAQACAAAAAAANAAYAAQACAAAAAAANAAUAAQABAAAAAAANAAQAAQAAAAAAAAANAAMAAQACAAAAAAANAAIAAQACAAAAAAANAAEAAQACAAAAAAAMAAgAAQACAAAAAAAMAAcAAQAAAAAAAAAMAAYAAQACAAAAAAAMAAUAAQABAAAAAAAMAAQAAQACAAAAAAAMAAMAAQACAAAAAAAMAAIAAQACAAAAAAAMAAEAAQACAAAAAAALAAgAAQACAAAAAAALAAcAAQACAAAAAAALAAYAAQAAAAAAAAALAAUAAQABAAAAAAALAAQAAQAAAAAAAAALAAMAAQACAAAAAAALAAIAAQACAAAAAAALAAEAAQAAAAAAAAAKAAgAAQACAAAAAAAKAAcAAQACAAAAAAAKAAYAAQACAAAAAAAKAAUAAQACAAAAAAAKAAQAAQABAAAAAAAKAAMAAQAAAAAAAAAKAAIAAQACAAAAAAAKAAEAAQACAAAAAAAJAAgAAQABAAAAAAAJAAcAAQABAAAAAAAJAAYAAQAAAAAAAAAJAAUAAQACAAAAAAAJAAQAAQACAAAAAAAJAAMAAQAAAAAAAAAJAAIAAQACAAAAAAAJAAEAAQACAAAAAAAIAAgAAQACAAAAAAAIAAcAAQACAAAAAAAIAAYAAQACAAAAAAAIAAUAAQABAAAAAAAIAAQAAQACAAAAAAAIAAMAAQABAAAAAAAIAAIAAQACAAAAAAAIAAEAAQACAAAAAAAHAAgAAQABAAAAAAAHAAcAAQACAAAAAAAHAAYAAQAAAAAAAAAHAAUAAQAAAAAAAAAHAAQAAQACAAAAAAAHAAMAAQAAAAAAAAAHAAIAAQABAAAAAAAHAAEAAQABAAAAAAAGAAgAAQACAAAAAAAGAAcAAQACAAAAAAAGAAYAAQAAAAAAAAAGAAUAAQAAAAAAAAAGAAQAAQACAAAAAAAGAAMAAQACAAAAAAAGAAIAAQACAAAAAAAGAAEAAQAAAAAAAAAFAAgAAQACAAAAAAAFAAcAAQABAAAAAAAFAAYAAQACAAAAAAAFAAUAAQACAAAAAAAFAAQAAQACAAAAAAAFAAMAAQACAAAAAAAFAAIAAQABAAAAAAAFAAEAAQACAAAAAAAEAAgAAQACAAAAAAAEAAcAAQACAAAAAAAEAAYAAQACAAAAAAAEAAUAAQACAAAAAAAEAAQAAQACAAAAAAAEAAMAAQACAAAAAAAEAAIAAQACAAAAAAAEAAEAAQACAAAAAAADAAgAAQAAAAAAAAADAAcAAQAAAAAAAAADAAYAAQABAAAAAAADAAUAAQACAAAAAAADAAQAAQAAAAAAAAADAAMAAQACAAAAAAADAAIAAQACAAAAAAADAAEAAQAAAAAAAAACAAgAAQAAAAAAAAACAAcAAQACAAAAAAACAAYAAQABAAAAAAACAAUAAQACAAAAAAACAAQAAQACAAAAAAACAAMAAQACAAAAAAACAAIAAQACAAAAAAACAAEAAQAAAAAAAAABAAgAAQACAAAAAAABAAcAAQACAAAAAAABAAYAAQACAAAAAAABAAUAAQACAAAAAAABAAQAAQACAAAAAAAAAAgAAQABAAAAAAAAAAcAAQACAAAAAAAAAAYAAQACAAAAAAAAAAUAAQABAAAAAAAAAAQAAQAAAAAAAAARAAUAAQABAAAAAAARAAQAAQABAAAAAAARAAMAAQAAAAAAAAARAAIAAQACAAAAAAARAAEAAQACAAAAAAAQAAQAAQAAAAAAAAAQAAMAAQACAAAAAAAQAAIAAQACAAAAAAAQAAEAAQACAAAAAAAPAAQAAQAAAAAAAAAPAAMAAQACAAAAAAAPAAIAAQACAAAAAAAPAAEAAQABAAAAAAAOAAQAAQABAAAAAAAOAAMAAQACAAAAAAAOAAIAAQAAAAAAAAAOAAEAAQABAAAAAAA=")
+tile_set = SubResource("TileSet_s4xl1")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=546774561]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=1307597007]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAADABAAAAAAAAAAAAADACAAAAAAAAAAAAADADAAAAAAAAAAAAADAEAAAAAAAAAAAAADAFAAAAAAAAAAAAADAGAAAAAAAAAAAAADAHAAAAAAAAAAAAADAIAAAAAAAAAAAAADAJAAAAAAAAAAAAADAPAAAAAAAAAAAAADARAAAAAAAAAAAAADAQAAAAAAAAAAAAADAOAAAAAAAAAAAAADANAAAAAAAAAAAAADAMAAAAAAAAAAAAADALAAAAAAAAAAAAADAKAAAAAAAAAAAAADAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_s4xl1")
+
+[node name="player" parent="." unique_id=1622115477 instance=ExtResource("4_p1hux")]
+position = Vector2(0, 320)
+
+[node name="borders" type="StaticBody2D" parent="." unique_id=275276824]
+
+[node name="ceilling" type="CollisionShape2D" parent="borders" unique_id=847748124]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_l74px")
+
+[node name="floor" type="CollisionShape2D" parent="borders" unique_id=1563660656]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_l74px")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=633631329]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1764793548]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=2059866514]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press up to jump!
+Press down to drop a package in a chimney"
+horizontal_alignment = 1
+vertical_alignment = 1
